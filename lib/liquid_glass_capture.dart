@@ -3,9 +3,9 @@ part of 'liquid_glass.dart';
 // A capture shrinks while a sigma of its frost still spans two of its own
 // pixels; at one, where g1455 records its regular finish, text under dark glass
 // shows blocks. g1455 measured no divisor past _maxDivisor.
-const double _captureFrost = 2;
+const double _captureFrost = 1.35;
 const int _maxDivisor = 8;
-const double _maxCaptureSide = 2048;
+const double _maxCaptureSide = 1024;
 // The blur of a downscaled capture read linearly, in its own pixels.
 const double _captureSoftness = 0.5;
 // How far content may paint past the bounds its layer was recorded for.
