@@ -92,7 +92,7 @@ const vec3 kLuma = vec3(0.2126, 0.7152, 0.0722);
 // fine to see. A count taken from a uniform costs as much as 96 constant taps,
 // so a narrower frost takes a constant count of its own, its taps no further
 // apart than 64 leave those of the widest.
-const int kFrostTaps = 64;
+const int kFrostTaps = 16;
 const float kGoldenAngle = 2.39996322973;
 // 1.2 times the engine's kernel reach of (sigma - 0.5) * sqrt(3) pixels, which
 // on a Vogel disc fits its blur best.
@@ -155,11 +155,11 @@ vec4 sampleHaze(vec2 point) {
   return sum / total;
 
 vec4 frostDisc16(vec2 center, vec2 reach, float falloff) {
-  FROST_DISC(16)
+  FROST_DISC(8)
 }
 
 vec4 frostDisc32(vec2 center, vec2 reach, float falloff) {
-  FROST_DISC(32)
+  FROST_DISC(12)
 }
 
 vec4 frostDisc64(vec2 center, vec2 reach, float falloff) {
@@ -461,8 +461,8 @@ void main() {
     vec2 part = normal.yx * 0.5 * uEdge.y
         * (0.6 + 0.4 * abs(normal.y) * max(1.0 - inset / kPartHold, 0.0))
         * (1.0 - smoothstep(kPartHold, kPartReach, inset));
-    vec4 red = sampleFrosted(point + shift + part, frost);
-    vec4 blue = sampleFrosted(point + shift - part, frost);
+    vec4 red = sampleGlass(point + shift + part);
+    vec4 blue = sampleGlass(point + shift - part);
     base = vec4(red.r, base.g, blue.b, max(base.a, max(red.a, blue.a)));
   }
   if (uHaze > 0.0) {
